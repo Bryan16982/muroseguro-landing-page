@@ -276,6 +276,7 @@ function mostrarRecursos(lista) {
                 '</div>' +
                 '<button type="button" class="recurso-titulo" onclick="abrirVisor(' + posicion + ')">' + r.titulo + '</button>' +
                 '<p class="recurso-descripcion">' + r.descripcion + '</p>' +
+                '<p class="recurso-aviso">Material educativo. No reemplaza el diseño estructural de un ingeniero.</p>' +
               '</div>' +
             '</article>';
   }
@@ -636,3 +637,30 @@ glosario.sort(function (a, b) {
 });
 mostrarGlosario(glosario);
 mostrarCasos(casos);
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var recurso = params.get("recurso");
+  var caso = params.get("caso");
+
+  function posicionPorTitulo(lista, texto) {
+    texto = texto.toLowerCase();
+    for (var i = 0; i < lista.length; i++) {
+      if (lista[i].titulo.toLowerCase().includes(texto)) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  if (recurso) {
+    var i = posicionPorTitulo(recursos, recurso);
+    if (i >= 0) {
+      abrirVisor(i);
+    }
+  } else if (caso) {
+    var j = posicionPorTitulo(casos, caso);
+    if (j >= 0) {
+      irACaso(casos[j].id);
+    }
+  }
+})();
