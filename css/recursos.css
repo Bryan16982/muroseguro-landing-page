@@ -658,6 +658,12 @@
   outline-offset: 3px;
 }
 
+.recurso-aviso {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-secondary);
+}
+
 @media (max-width: 1100px) {
   .recursos-layout {
     grid-template-columns: 1fr;
