@@ -377,5 +377,18 @@ function renderizarFaq() {
 
 poblarDistritos();
 poblarEspecialidades();
+
+(function () {
+  const pedida = new URLSearchParams(window.location.search).get("especialidad");
+  if (!pedida || !filtroEspecialidad) return;
+
+  for (let i = 0; i < filtroEspecialidad.options.length; i++) {
+    if (filtroEspecialidad.options[i].value === pedida) {
+      filtroEspecialidad.value = pedida;
+      break;
+    }
+  }
+})();
+
 renderizarTodo();
 renderizarFaq();
